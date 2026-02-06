@@ -10,56 +10,30 @@
     <div class="container">
         <header>
             <div class="logo-icon">
-                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                    <rect width="48" height="48" rx="12" fill="#1a365d"/>
-                    <circle cx="24" cy="24" r="4" fill="white"/>
-                    <path d="M17 17a10 10 0 0 1 14 0" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                    <path d="M13 13a16 16 0 0 1 22 0" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                    <path d="M31 31a10 10 0 0 1-14 0" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                    <path d="M35 35a16 16 0 0 1-22 0" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                    <rect width="44" height="44" rx="8" fill="#111"/>
+                    <circle cx="22" cy="22" r="3.5" fill="white"/>
+                    <path d="M16 16a8.5 8.5 0 0 1 12 0" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <path d="M12.5 12.5a14 14 0 0 1 19 0" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <path d="M28 28a8.5 8.5 0 0 1-12 0" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <path d="M31.5 31.5a14 14 0 0 1-19 0" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
                 </svg>
             </div>
             <h1>Network Scanner</h1>
-            <p class="subtitle">Discover all devices connected to your local network</p>
+            <p class="subtitle">See who's on your Wi-Fi right now</p>
         </header>
-
-        <!-- How it works -->
-        <div class="how-it-works">
-            <div class="step">
-                <div class="step-num">1</div>
-                <div class="step-text">
-                    <strong>Click Scan</strong>
-                    <span>One button to start</span>
-                </div>
-            </div>
-            <div class="step-arrow">&rarr;</div>
-            <div class="step">
-                <div class="step-num">2</div>
-                <div class="step-text">
-                    <strong>ARP Broadcast</strong>
-                    <span>Pings all 254 IPs on your subnet</span>
-                </div>
-            </div>
-            <div class="step-arrow">&rarr;</div>
-            <div class="step">
-                <div class="step-num">3</div>
-                <div class="step-text">
-                    <strong>Device List</strong>
-                    <span>IP, MAC, vendor, and device type</span>
-                </div>
-            </div>
-        </div>
 
         <main>
             <!-- Scan Button -->
             <div class="scan-section">
                 <button id="scan-btn" onclick="startScan()">
-                    <span id="btn-text">Scan Network</span>
+                    <span id="btn-text">Scan My Network</span>
                     <span id="btn-loading" class="hidden">
                         <span class="spinner"></span>
                         Scanning your network...
                     </span>
                 </button>
+                <p class="scan-hint">Takes ~10 seconds. Finds every device connected to your Wi-Fi.</p>
             </div>
 
             <!-- Network Info -->
@@ -98,14 +72,51 @@
             <div id="error-section" class="error-section hidden">
                 <p id="error-content"></p>
             </div>
+
+            <!-- Compare Results -->
+            <div id="compare-section" class="compare-section hidden">
+                <div class="compare-header">
+                    <div>
+                        <h3>What Changed?</h3>
+                        <p id="compare-info" class="compare-info"></p>
+                    </div>
+                    <button class="close-btn" onclick="closeCompare()">&times;</button>
+                </div>
+                <div class="compare-summary" id="compare-summary"></div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Device</th>
+                                <th>IP Address</th>
+                                <th>MAC Address</th>
+                                <th>Vendor</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="compare-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Scan History -->
+            <div id="history-section" class="history-section hidden">
+                <div class="history-header">
+                    <h3>Past Scans</h3>
+                    <p class="history-desc">Your previous scans are saved here. <strong>View</strong> to see old results, or <strong>Compare</strong> to see which devices joined or left since then.</p>
+                </div>
+                <div id="history-list" class="history-list"></div>
+            </div>
         </main>
 
         <footer>
             <div class="info-section">
                 <h4>How it works</h4>
-                <p>This tool pings every IP on your subnet to discover active devices, then reads the ARP table to get their MAC addresses. Each MAC is looked up against the IEEE OUI database to identify the manufacturer. Devices using Private Wi-Fi (randomized MAC) are identified as phones/tablets.</p>
+                <p>The scanner pings every address on your local network to find active devices, then identifies each one by its MAC address and manufacturer. It's like taking a photo of who's on your Wi-Fi at this moment.</p>
+                <p style="margin-top: 8px;"><strong>Important:</strong> This is a read-only monitoring tool. It shows you what's connected but cannot block, disconnect, or control any device.</p>
             </div>
-            <p class="disclaimer">This tool only scans your local network. No data is sent externally.</p>
+            <p class="disclaimer">Everything runs locally. No data is sent to any external server.</p>
         </footer>
     </div>
 
