@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Scanner - Local Device Discovery</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-icon">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="12" fill="#1a365d"/>
+                    <circle cx="24" cy="24" r="4" fill="white"/>
+                    <path d="M17 17a10 10 0 0 1 14 0" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <path d="M13 13a16 16 0 0 1 22 0" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <path d="M31 31a10 10 0 0 1-14 0" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <path d="M35 35a16 16 0 0 1-22 0" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                </svg>
+            </div>
+            <h1>Network Scanner</h1>
+            <p class="subtitle">Discover all devices connected to your local network</p>
+        </header>
+
+        <!-- How it works -->
+        <div class="how-it-works">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                    <strong>Click Scan</strong>
+                    <span>One button to start</span>
+                </div>
+            </div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                    <strong>ARP Broadcast</strong>
+                    <span>Pings all 254 IPs on your subnet</span>
+                </div>
+            </div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-text">
+                    <strong>Device List</strong>
+                    <span>IP, MAC, vendor, and device type</span>
+                </div>
+            </div>
+        </div>
+
+        <main>
+            <!-- Scan Button -->
+            <div class="scan-section">
+                <button id="scan-btn" onclick="startScan()">
+                    <span id="btn-text">Scan Network</span>
+                    <span id="btn-loading" class="hidden">
+                        <span class="spinner"></span>
+                        Scanning your network...
+                    </span>
+                </button>
+            </div>
+
+            <!-- Network Info -->
+            <div id="network-info" class="network-info hidden">
+                <span id="network-range"></span>
+                <span id="device-count"></span>
+            </div>
+
+            <!-- Results Table -->
+            <div id="results-section" class="results-section hidden">
+                <div class="results-header">
+                    <div class="results-badge">
+                        <span class="badge-icon">&#10003;</span>
+                        Scan Complete
+                    </div>
+                    <button class="rescan-btn" onclick="startScan()">Scan Again</button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>IP Address</th>
+                                <th>MAC Address</th>
+                                <th>Vendor</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="devices-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Error -->
+            <div id="error-section" class="error-section hidden">
+                <p id="error-content"></p>
+            </div>
+        </main>
+
+        <footer>
+            <div class="info-section">
+                <h4>How it works</h4>
+                <p>This tool uses ARP (Address Resolution Protocol) to discover devices on your local network. It sends a broadcast packet to every IP in your subnet and collects responses. Each device's MAC address is then looked up against the IEEE OUI database to identify the manufacturer.</p>
+                <p>Requires sudo/root access since ARP scanning uses raw sockets.</p>
+            </div>
+            <p class="disclaimer">This tool only scans your local network. No data is sent externally.</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
