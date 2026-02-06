@@ -54,8 +54,11 @@ function renderResults(data) {
 
         const typeClass = getTypeClass(device.type);
 
+        var deviceName = device.hostname || "—";
+
         tr.innerHTML =
             "<td>" + (index + 1) + "</td>" +
+            "<td>" + escapeHtml(deviceName) + "</td>" +
             "<td>" + escapeHtml(device.ip) + "</td>" +
             "<td>" + escapeHtml(device.mac) + "</td>" +
             "<td>" + escapeHtml(device.vendor) + "</td>" +
@@ -72,9 +75,11 @@ function getTypeClass(type) {
         "Phone/Tablet": "type-phone",
         "Printer": "type-printer",
         "Router/Switch": "type-router",
+        "Router/Gateway": "type-router",
         "Smart TV": "type-tv",
         "IoT Device": "type-iot",
-        "Computer/Other": "type-computer"
+        "Computer/Other": "type-computer",
+        "This Device": "type-self"
     };
     return map[type] || "type-unknown";
 }

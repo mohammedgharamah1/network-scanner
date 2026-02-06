@@ -82,6 +82,7 @@
                         <thead>
                             <tr>
                                 <th>#</th>
+                                <th>Device</th>
                                 <th>IP Address</th>
                                 <th>MAC Address</th>
                                 <th>Vendor</th>
@@ -102,8 +103,7 @@
         <footer>
             <div class="info-section">
                 <h4>How it works</h4>
-                <p>This tool uses ARP (Address Resolution Protocol) to discover devices on your local network. It sends a broadcast packet to every IP in your subnet and collects responses. Each device's MAC address is then looked up against the IEEE OUI database to identify the manufacturer.</p>
-                <p>Requires sudo/root access since ARP scanning uses raw sockets.</p>
+                <p>This tool pings every IP on your subnet to discover active devices, then reads the ARP table to get their MAC addresses. Each MAC is looked up against the IEEE OUI database to identify the manufacturer. Devices using Private Wi-Fi (randomized MAC) are identified as phones/tablets.</p>
             </div>
             <p class="disclaimer">This tool only scans your local network. No data is sent externally.</p>
         </footer>

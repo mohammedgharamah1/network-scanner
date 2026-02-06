@@ -286,6 +286,7 @@ tbody tr.is-self td:first-child::after {
 .type-tv { background: #e9d8fd; color: #553c9a; }
 .type-iot { background: #feebc8; color: #c05621; }
 .type-computer { background: #f0fff4; color: #276749; }
+.type-self { background: #ebf8ff; color: #1a365d; }
 .type-unknown { background: #f7fafc; color: #718096; }
 
 /* Error */
